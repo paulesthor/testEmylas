@@ -1,0 +1,17 @@
+{
+  "name": "Emylas Admin",
+  "short_name": "Emylas Admin",
+  "description": "Gérez votre site depuis votre téléphone",
+  "id": "/admin/",
+  "start_url": "/admin/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0e0e0e",
+  "theme_color": "#0e0e0e",
+  "lang": "fr",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

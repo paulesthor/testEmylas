@@ -1,0 +1,74 @@
+/* Ajouts au design d'origine (style.css) : éléments repris des anciens styles
+   en ligne, puis interface d'édition. */
+.section-header .highlight { font-style: normal; }
+.contact-title { font-family: var(--font-title); font-size: 3rem; margin-bottom: 10px; text-transform: uppercase; }
+.site-footer { text-align: center; padding: 40px; color: #666; font-size: 0.8rem; border-top: 1px solid #222; }
+.project-quote { max-width: 800px; margin: 80px auto; text-align: center; padding: 0 20px; }
+.project-quote h3 { font-size: 2rem; margin: 20px 0; font-family: var(--font-title); }
+.project-quote p { font-size: 1.1rem; line-height: 1.6; color: #ddd; }
+.form-sent { font-size: 1.2rem; color: var(--off-white); }
+.form-error { color: #ff8a80; margin-top: 15px; }
+.message-page { min-height: 100vh; display: flex; flex-direction: column; gap: 20px; align-items: center; justify-content: center; padding: 20px; text-align: center; }
+.message-page h1 { font-size: 2.5rem; }
+.message-page > .btn-submit { width: auto; }
+
+/* --- Édition --- */
+.edit-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 44px; min-width: 44px; padding: 8px 14px;
+    background: #222; color: white; border: 1px solid #555; border-radius: 30px;
+    font: 600 0.85rem var(--font-body); cursor: pointer;
+}
+.edit-btn:hover { border-color: white; }
+.edit-btn:disabled { opacity: 0.4; cursor: default; }
+.edit-btn.primary { background: var(--green); color: var(--dark); border-color: var(--green); }
+.edit-btn.danger { color: #ff8a80; }
+.edit-btn.on-photo { position: absolute; top: 15px; right: 15px; z-index: 5; }
+.sticky-visual .edit-btn.on-photo, .project-header .edit-btn.on-photo { top: 90px; }
+
+.edit-bar { position: fixed; top: calc(15px + env(safe-area-inset-top)); right: 15px; z-index: 1100; display: flex; gap: 8px; }
+.format-bar {
+    position: fixed; top: calc(10px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 1200;
+    display: flex; gap: 6px; padding: 6px; background: #111; border: 1px solid #555; border-radius: 30px;
+    -webkit-text-stroke: 0; text-shadow: none;
+}
+.format-bar button { min-height: 44px; min-width: 44px; padding: 0 16px; background: none; border: 0; border-radius: 25px; color: white; font: 600 0.9rem var(--font-body); cursor: pointer; }
+.format-bar button:hover { background: #333; }
+.format-bar .green { color: #2ecc57; }
+
+body:has(.format-bar) .edit-bar { visibility: hidden; }
+.project-infos-bar > .edit-btn { align-self: center; }
+
+.editable { outline: 1px dashed rgba(18, 165, 55, 0.7); outline-offset: 4px; cursor: text; min-width: 20px; }
+.editable:focus { outline: 2px solid var(--green); }
+.img-part, .gallery-item { position: relative; }
+.photo-empty { background: #1c1c1c; border: 1px dashed #555; }
+.img-part .photo-empty { height: 400px; border-radius: 20px; }
+.badge { display: inline-block; background: #f5c542; color: var(--dark); padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; margin-right: 10px; }
+.project-card .badge { position: absolute; top: 15px; left: 15px; z-index: 2; }
+.item-tools, .add-row, .new-event { display: flex; gap: 8px; flex-wrap: wrap; }
+.item-tools { margin-top: 10px; }
+.add-row { justify-content: center; margin: 20px 0 60px; }
+.gallery-item { flex-shrink: 0; }
+.gallery-item .item-tools { justify-content: center; }
+.new-event { max-width: 600px; margin: 0 auto; flex-wrap: nowrap; }
+.card-editor { max-width: 500px; margin: 0 auto; }
+.card-editor > h3 { font-family: var(--font-title); text-align: center; margin-bottom: 20px; }
+.card-editor .project-card { cursor: default; }
+.card-editor .photo-empty { height: 100%; }
+.card-editor .project-info { opacity: 1; transform: none; }
+
+.toast {
+    position: fixed; bottom: calc(110px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); z-index: 1300;
+    max-width: calc(100vw - 40px); padding: 12px 22px; border-radius: 30px; background: var(--off-white); color: var(--dark); font-weight: 600;
+}
+.toast.error { background: #ffb4ab; }
+
+@media (max-width: 900px) {
+    .contact-title { font-size: 2rem; }
+    .img-part { width: 100%; }
+    .edit-bar .edit-btn span { display: none; }
+    body:has(.editable) .back-btn { display: none; }
+    .project-header .edit-btn.on-photo { top: auto; bottom: 60px; }
+    .img-part .photo-empty { height: 250px; }
+}
