@@ -172,7 +172,7 @@ export default function Home() {
             <footer className="site-footer">
                 <Text k="footer.text" as="p">Basé à Lyon. Mobile en région Auvergne-Rhône-Alpes. Site réalisé par Esthor Solutions</Text>
                 <div style={{ margin: '15px 0' }}>
-                    <a href="#" style={{ color: '#aaa', margin: '0 10px' }}>Instagram</a> •
+                    <a href="https://www.instagram.com/emylas.speak/" target="_blank" rel="noopener" style={{ color: '#aaa', margin: '0 10px' }}>Instagram</a> •
                     <a href="#" style={{ color: '#aaa', margin: '0 10px' }}>LinkedIn</a>
                 </div>
                 <p>© 2025 - Emylas Animation</p>
